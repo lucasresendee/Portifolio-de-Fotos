@@ -269,3 +269,106 @@ footer {
         max-width: 82vw;
     }
 }
+/* ===== LIGHTBOX / MODAL AMPLIADO ===== */
+.carousel-track img {
+    cursor: zoom-in;
+    touch-action: manipulation;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-card {
+    background: var(--surface);
+    border-radius: 10px;
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    transform: scale(0.95);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.open .lightbox-card {
+    transform: scale(1);
+}
+
+.lightbox-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.lightbox-controls button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.lightbox-controls button:hover {
+    background: var(--text);
+    color: var(--surface);
+}
+
+#zoom-level {
+    font-size: 0.78rem;
+    color: var(--muted);
+    min-width: 42px;
+    text-align: center;
+}
+
+.lightbox-stage {
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    max-height: calc(85vh - 52px);
+    -webkit-overflow-scrolling: touch;
+}
+
+#lightbox-img {
+    max-width: 82vw;
+    max-height: calc(85vh - 80px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    cursor: zoom-in;
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+}
+
+#lightbox-img.zoomed {
+    cursor: zoom-out;
+}

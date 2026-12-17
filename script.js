@@ -39,3 +39,69 @@ window.addEventListener("scroll", () => {
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     progressBar.style.width = `${progress}%`;
 }, { passive: true });
+// 4. Lightbox com duplo clique, zoom e fechamento rápido
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const zoomLevel = document.getElementById("zoom-level");
+const zoomInBtn = document.getElementById("zoom-in");
+const zoomOutBtn = document.getElementById("zoom-out");
+const closeBtn = document.getElementById("lightbox-close");
+
+let scale = 1;
+const MIN_SCALE = 1;
+const MAX_SCALE = 3;
+
+function setZoom(novo) {
+    scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, novo));
+    lightboxImg.style.transform = `scale(${scale})`;
+    lightboxImg.classList.toggle("zoomed", scale > 1);
+    zoomLevel.textContent = `${Math.round(scale * 100)}%`;
+}
+
+function abrirLightbox(img) {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    setZoom(1);
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+
+function fecharLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    setZoom(1);
+}
+
+// Abre com clique em qualquer foto dos carrosséis
+document.querySelectorAll(".carousel-track img").forEach((img) => {
+    img.addEventListener("click", () => abrirLightbox(img));
+});
+
+// Controles de zoom
+zoomInBtn.addEventListener("click", () => setZoom(scale + 0.5));
+zoomOutBtn.addEventListener("click", () => setZoom(scale - 0.5));
+
+// Clique simples na imagem ampliada alterna entre 100% e 200%
+lightboxImg.addEventListener("click", () => {
+    setZoom(scale === 1 ? 2 : 1);
+});
+
+// Scroll do mouse para zoom
+lightbox.addEventListener("wheel", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    e.preventDefault();
+    setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+}, { passive: false });
+
+// Formas de fechar: botão ×, clique fora do card, ou tecla Esc
+closeBtn.addEventListener("click", fecharLightbox);
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) fecharLightbox();
+});
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        fecharLightbox();
+    }
+});

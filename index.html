@@ -117,6 +117,20 @@
             <p class="copy">© 2026 Lucas Resende • <a href="https://instagram.com/clicks_lucas" target="_blank">@clicks_lucas</a></p>
         </div>
     </footer>
+    <!-- MODAL DE VISUALIZAÇÃO AMPLIADA -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <div class="lightbox-card">
+            <div class="lightbox-controls">
+                <button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+                <span id="zoom-level">100%</span>
+                <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+                <button id="lightbox-close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <div class="lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
