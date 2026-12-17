@@ -8,7 +8,7 @@ const observer = new IntersectionObserver(
             }
         });
     },
-    { threshold: 0.05 }
+    { threshold: 0.08 }
 );
 
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
@@ -30,16 +30,23 @@ document.querySelectorAll(".evento").forEach((secao) => {
     });
 });
 
-// 3. Barra de progresso de rolagem no topo
+// 3. Barra de progresso e efeito parallax suave no topo
 const progressBar = document.getElementById("progress-bar");
+const heroContent = document.querySelector(".hero-content");
 
 window.addEventListener("scroll", () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     progressBar.style.width = `${progress}%`;
+
+    if (heroContent && scrollTop < 500) {
+        heroContent.style.transform = `translateY(${scrollTop * 0.18}px)`;
+        heroContent.style.opacity = `${Math.max(0, 1 - scrollTop / 420)}`;
+    }
 }, { passive: true });
-// 4. Lightbox com duplo clique, zoom e fechamento rápido
+
+// 4. Lightbox (abre com 1 clique/toque, zoom e fechamento rápido)
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const zoomLevel = document.getElementById("zoom-level");
@@ -74,28 +81,24 @@ function fecharLightbox() {
     setZoom(1);
 }
 
-// Abre com clique em qualquer foto dos carrosséis
+// 1 clique/toque funciona no celular e no desktop sem conflitar com o arraste
 document.querySelectorAll(".carousel-track img").forEach((img) => {
     img.addEventListener("click", () => abrirLightbox(img));
 });
 
-// Controles de zoom
 zoomInBtn.addEventListener("click", () => setZoom(scale + 0.5));
 zoomOutBtn.addEventListener("click", () => setZoom(scale - 0.5));
 
-// Clique simples na imagem ampliada alterna entre 100% e 200%
 lightboxImg.addEventListener("click", () => {
     setZoom(scale === 1 ? 2 : 1);
 });
 
-// Scroll do mouse para zoom
 lightbox.addEventListener("wheel", (e) => {
     if (!lightbox.classList.contains("open")) return;
     e.preventDefault();
     setZoom(scale + (e.deltaY < 0 ? 0.25 : -0.25));
 }, { passive: false });
 
-// Formas de fechar: botão ×, clique fora do card, ou tecla Esc
 closeBtn.addEventListener("click", fecharLightbox);
 lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) fecharLightbox();
