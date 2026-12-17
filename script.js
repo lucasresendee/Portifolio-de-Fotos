@@ -8,7 +8,7 @@ const observer = new IntersectionObserver(
             }
         });
     },
-    { threshold: 0.15 }
+    { threshold: 0.05 }
 );
 
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
@@ -29,3 +29,13 @@ document.querySelectorAll(".evento").forEach((secao) => {
         track.scrollBy({ left: scrollStep(), behavior: "smooth" });
     });
 });
+
+// 3. Barra de progresso de rolagem no topo
+const progressBar = document.getElementById("progress-bar");
+
+window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = `${progress}%`;
+}, { passive: true });
