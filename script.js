@@ -14,6 +14,7 @@ const observer = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 // 2. Controle das setas ← e → de cada carrossel
+// 2. Controle das setas ← e → com loop (volta para a primeira/última foto)
 document.querySelectorAll(".evento").forEach((secao) => {
     const track = secao.querySelector(".carousel-track");
     const prevBtn = secao.querySelector(".prev");
@@ -22,15 +23,24 @@ document.querySelectorAll(".evento").forEach((secao) => {
     const scrollStep = () => Math.min(track.clientWidth * 0.8, 360);
 
     prevBtn.addEventListener("click", () => {
-        track.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+        if (track.scrollLeft <= 5) {
+            track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+        } else {
+            track.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+        }
     });
 
     nextBtn.addEventListener("click", () => {
-        track.scrollBy({ left: scrollStep(), behavior: "smooth" });
+        const noFinal = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+        if (noFinal) {
+            track.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+            track.scrollBy({ left: scrollStep(), behavior: "smooth" });
+        }
     });
 });
 
-// 3. Barra de progresso e efeito parallax suave no topo
+// 3. Barra de progresso e efeito parallax suave no topo (parallax apenas no desktop)
 const progressBar = document.getElementById("progress-bar");
 const heroContent = document.querySelector(".hero-content");
 
@@ -40,9 +50,12 @@ window.addEventListener("scroll", () => {
     const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     progressBar.style.width = `${progress}%`;
 
-    if (heroContent && scrollTop < 500) {
+    if (heroContent && window.innerWidth > 768 && scrollTop < 500) {
         heroContent.style.transform = `translateY(${scrollTop * 0.18}px)`;
         heroContent.style.opacity = `${Math.max(0, 1 - scrollTop / 420)}`;
+    } else if (heroContent && window.innerWidth <= 768) {
+        heroContent.style.transform = "";
+        heroContent.style.opacity = "";
     }
 }, { passive: true });
 
