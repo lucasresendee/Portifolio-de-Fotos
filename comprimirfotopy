@@ -1,0 +1,27 @@
+python3 -c '
+import os
+from PIL import Image, ImageOps
+
+origem = "img/corporativo"          # <--- pasta com as fotos originais
+destino = "img/corporativo"    # <--- pasta de saída no site
+os.makedirs(destino, exist_ok=True)
+
+arquivos = sorted([f for f in os.listdir(origem) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))])
+ok = 0
+
+for idx, nome in enumerate(arquivos, start=1):
+    caminho_in = os.path.join(origem, nome)
+    caminho_out = os.path.join(destino, f"{idx}.webp")
+    try:
+        with Image.open(caminho_in) as img:
+            img = ImageOps.exif_transpose(img)
+            if img.mode in ("RGBA", "P"):
+                img = img.convert("RGB")
+            img.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+            img.save(caminho_out, "WEBP", quality=82, method=6)
+        ok += 1
+    except Exception as e:
+        print(f"Erro em {nome}: {e}")
+
+print(f"Concluído: {ok}/{len(arquivos)} fotos salvas em {destino}. Originais mantidos em {origem}.")
+'
