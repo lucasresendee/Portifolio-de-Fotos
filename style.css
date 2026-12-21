@@ -414,3 +414,27 @@ footer {
         max-width: 82vw;
     }
 }
+/* ===== FOTO DE PERFIL NO TOPO ===== */
+.hero-profile {
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: center;
+}
+
+.avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top; /* Evita cortar o topo da cabeça em retratos */
+    border: 2px solid var(--border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .avatar {
+        width: 96px;
+        height: 96px;
+    }
+}
